@@ -1,0 +1,36 @@
+name: Scan
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 21 * * 1"   # Monday 07:00 Brisbane (AEST, UTC+10)
+
+permissions:
+  contents: read
+
+jobs:
+  semgrep:
+    name: Semgrep
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install semgrep
+      - run: semgrep --config=auto --error tools/
+
+  deps:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pip-audit
+      # Non-blocking for now: this repo's tooling has few dependencies, and a
+      # failing build on an advisory I can't action teaches nothing. Tighten to
+      # blocking once the tools directory has real dependencies worth gating on.
+      - run: pip-audit || true
