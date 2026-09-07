@@ -1,6 +1,6 @@
 # Tools
 
-Small Python utilities. Stdlib-first — anything I can write without a dependency,
+Small Python utilities. Stdlib-first; anything I can write without a dependency,
 I do, because a security tool that drags in a supply chain is an awkward thing to
 present.
 

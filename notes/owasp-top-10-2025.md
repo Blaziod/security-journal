@@ -14,7 +14,7 @@ Announced November 2025, finalised January 2026. Built from 175,000+ CVEs and
 
 ## Why A03 matters to me specifically
 
-My stack is split — Python/Flask backend, JavaScript frontend — so supply chain
+My stack is split; Python/Flask backend, JavaScript frontend, so supply chain
 risk arrives through two package ecosystems with different failure modes. The
 dependency drift monitor in `tools/` exists because of this category.
 
@@ -23,7 +23,7 @@ other. One combined report is the minimum useful thing.
 
 ## To do
 
-- [ ] Read the full A01 Broken Access Control page — the category the access
+- [ ] Read the full A01 Broken Access Control page, the category the access
       control labs sit under
 - [ ] Read A03 properly and map it to what the dependency monitor should check
 - [ ] Work out what A10 looks like in Flask specifically

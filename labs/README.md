@@ -1,7 +1,7 @@
 # Labs
 
 One entry per lab. The format is fixed so the entries stay comparable and so
-writing one never takes more than five minutes — a journal that feels like
+writing one never takes more than five minutes, a journal that feels like
 homework stops getting written.
 
 New entry: copy [`_TEMPLATE.md`](_TEMPLATE.md).

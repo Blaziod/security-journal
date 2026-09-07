@@ -14,14 +14,13 @@ then leaking the secret.
 
 ## How I found it
 
-<!-- Fill in what you actually did. If robots.txt was the route, say what made
-you check it — that instinct is the transferable part, not the answer. -->
+I found the admin url by exposing the robots.txt via the route. I checked robots.txt because it usually contains the routes most people do not want web crawlers and llm bots from crawling.
 
 ## The real fix
 
 The check belongs on the request handler, server-side, evaluated per request:
 does *this* authenticated principal hold the admin role? An unguessable path is
-not a control, and neither is hiding the link in the UI — the endpoint is
+not a control, and neither is hiding the link in the UI, the endpoint is
 reachable regardless of what the front-end renders.
 
 Worth noting `robots.txt` did not cause this. It exposed it. Removing the entry
@@ -30,12 +29,8 @@ tempting wrong fix.
 
 ## Where I've seen this
 
-<!-- MyIdento's org-invite redirect is the same class — authorisation decided
-somewhere other than the handler that does the work. Write down how the two
-differ as well as how they match; the differences are what make it your story
-rather than a textbook recital. -->
+So earlier in august I had an issue with my product MyIdento where the authorization with clerk was hosted on a subdomain that was not serving anything and caused some users to experience some errors. Now this is not the same exact thing as leaving an admin route unprotected, this was just a configuration issue that made authorization to be decided somewhere else instead of how the handler should work, which is also where the two issues has some similarities.
 
 ## Open question
 
-<!-- e.g. how would I detect this class in CI rather than by hand? Does Semgrep
-have a rule shape for "route with no authz decorator"? -->
+my open question is, in an actual enterprise with working systems and rules implemented, how would I have discovered this? I guess I will learn as I progress.
